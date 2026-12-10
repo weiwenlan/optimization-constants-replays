@@ -1,0 +1,18 @@
+$ python replay_1d.py c1d_upper_n13107200.i64le.gz 13107200 1677986022110284179039237446303998 5036348
+file sha256 4755995238bf9fe8a150c5b1962fd314b751ba288b1e4ec0febe8f3757ce86c0
+  GMP product of 1782579119-bit integers (13s)
+S = 174094712740155512639; min v = -6690619804168727; max |c_m| = 1677986022110284179039237446303998 at m = 5036348 (37s)
+direct c at m: 1677986022110284179039237446303998
+bound = 2N max|c| / S^2 = 43987396778007833583006186112391525171200 / 30308969004077266164028312825900888744321
+decimal 1451299672123142774536247
+MATCHES the claimed max |c| and knot
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:38.16
+	Maximum resident set size (kbytes): 2920736
+Python/gmpy2/GMP/numpy: 3.12.3 2.3.2 GMP 6.3.0 2.5.5 (Linux aarch64)
+
+$ python test_replay_1d.py   # Kronecker convolution vs brute force on 4 random signed sequences
+case 0: N=284 ok
+case 1: N=331 ok
+case 2: N=170 ok
+case 3: N=168 ok
+Kronecker convolution matches brute force
