@@ -1,4 +1,4 @@
-# Independent replays for Tao's optimization constants
+# Independent replays for Tao's optimization constants (and an Erdős-problem computation)
 
 These are second-party replays of certificates recorded in or proposed to [teorth/optimizationproblems](https://github.com/teorth/optimizationproblems). Each replay is written from the definition on the constant's page and shares no code with the submitter's verifiers. The earlier 100a replay lives in [weiwenlan/c100-independent-replay](https://github.com/weiwenlan/c100-independent-replay).
 
@@ -62,6 +62,28 @@ The full output is in [`100a/results_log_mil2026.txt`](100a/results_log_mil2026.
 The same [`1b/replay_1b.py`](1b/replay_1b.py) was run on `heights_9633792_D1e18_u64.bin.gz` from [BalAlperen/erdos36-c1b-upper-bound @ `c01de37`](https://github.com/BalAlperen/erdos36-c1b-upper-bound/tree/c01de37eaa8158f64f3848367ac3edf7e42af2c5), with uncompressed SHA-256 `d8b6942b…9ada3f35`.
 
 **Result: PASS.** The maximum is T = 1834541952689647333175603105065071528065754, at k = +3,609,488, and the bound is 2T/(N D²) = 43679570302134460313704835834882655430137/114688000000000000000000000000000000000000. Both match the claim exactly. A mass-moving control changes the maximum. The full output is in [`1b/results_log_bal2026.txt`](1b/results_log_bal2026.txt).
+## Erdős problem 872: the primitive-set saturation game, L(n) and S(n) for n ≤ 80
+
+This is a replay of [teorth/erdosproblems#708](https://github.com/teorth/erdosproblems/issues/708). [`erdos872/game872.c`](erdos872/game872.c) is a separately written exact solver, and [`erdos872/brute872.py`](erdos872/brute872.py) is a plain minimax with no reductions.
+
+**Rules.** Players alternately pick an integer from {2,…,n} that keeps the chosen set primitive. The value of the game is the number of moves until the set is maximal. Prolonger maximises it and Shortener minimises it. L(n) is the value when Prolonger moves first, and S(n) when Shortener moves first.
+
+**Solver.** The state is the set A of integers that are still legal. The search is fail-soft alpha-beta with a fixed-size, always-replace table of [lo, hi] bounds, keyed by A and the side to move.
+
+**The one reduction it uses.** Let I ⊆ A be the legal integers that are comparable to no other legal integer. Each such move removes only itself, and every element of I will eventually be played. A player who wants to keep the value can answer any I-move with another I-move. So removing two elements of I changes the value by exactly 2, and the solver removes 2⌊|I|/2⌋ of them.
+
+**Checks.**
+- The solver agrees with `brute872.py` for every n ≤ 22.
+- With a 2^22-entry table instead of 2^27, it gives identical values for every n ≤ 80. So overwriting table entries does not affect the results.
+
+**Result.** For n = 1,…,75 the values agree with every term published in #708, for both L and S. The solver also gives n = 76,…,80, in 37 seconds in total:
+
+| n | 76 | 77 | 78 | 79 | 80 |
+|---|---|---|---|---|---|
+| L(n) | 30 | 30 | 30 | 31 | 31 |
+| S(n) | 23 | 23 | 23 | 24 | 24 |
+
+All values are in [`erdos872/values_n1_80.txt`](erdos872/values_n1_80.txt).
 ## AI disclosure
 
 GitHub Copilot, an AI agent, wrote and ran the code under the direction of the repository owner, who reviewed it.
