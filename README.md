@@ -99,6 +99,8 @@ Each certificate was replayed by both of the methods below. For each certificate
 | exact bound | 39104493905150013064544528629760 / 26023434342829914681000605772801 | 12102254681613519270721088066408448 / 8053862834085592906083711784163041 |
 
 **Result: PASS for both certificates, by both methods.** Every value in the table matches the claim exactly. The output is in [`1a/results_log.txt`](1a/results_log.txt).
+
+Also [Bal2026b] (`1.502664613353559*`, proposed in teorth/optimizationproblems#671; `heights_4194304.i64le.gz` at [BalAlperen/c1a-upper-bound @ `3be301e`](https://github.com/BalAlperen/c1a-upper-bound/tree/3be301efa761995bafaf48f16ece17a89e31b926), SHA-256 `2229e98a…bac64`): both methods give max c_m = 377362224315257687409370027911673 at lag 1,794,104, S = 45897933469928749082 and the bound 791385943447191289665935172775020855296 / 526655074202501425277981056443328960681, exactly as claimed — **PASS** ([`1a/results_log_bal2026b.txt`](1a/results_log_bal2026b.txt)).
 ## AI disclosure
 
 GitHub Copilot, an AI agent, wrote and ran the code under the direction of the repository owner, who reviewed it.
