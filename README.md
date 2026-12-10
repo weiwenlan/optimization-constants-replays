@@ -31,6 +31,37 @@ The reduction, from the page's definition: let f = v_i on N equal cells of [−1
 [`1d/test_replay_1d.py`](1d/test_replay_1d.py) checks the method against brute force on random signed sequences.
 
 **Result: PASS.** The maximum is max |c_m| = 1677986022110284179039237446303998 at m = 5,036,348, and S = 174094712740155512639. The bound 2N·max|c_m|/S² = 43987396778007833583006186112391525171200 / 30308969004077266164028312825900888744321 = 1.451299672123142774536…. All of these match the claim exactly. The run took 38 s and 2.9 GB, and its output is in [`1d/results_log.txt`](1d/results_log.txt).
+## 100a: [Mil2026] `0.552317444*`, a multi-probe certificate
+
+The certificate is `certificate.json` from [milo417/optimizationproblems-certificates @ `6d5035d`/c100a](https://github.com/milo417/optimizationproblems-certificates/tree/6d5035d1adf8526d5f754285a537f0fb05e45446/c100a), SHA-256 `f89c9f59…c95f68a`. It has 23 patches: a 24-point main probe with 300 congruent occupancy-pattern moves, two 9-point arithmetic progressions, and 20 collinear triples.
+
+[`100a/replay_c100_multi.py`](100a/replay_c100_multi.py) extends the earlier 100a replay as follows:
+- Each patch has its own denominator.
+- For each move, it checks that the two sides have identical exact pairwise distance matrices, and it adds g(M|L) − g(M|R) to the score.
+- Congruence classes are pooled across all patches.
+- It checks the spectral floor on [0, 16384] with Arb endpoint values and the linear-interpolation remainder M·h²/8. Here M is a local bound, using |J₀''(x)| ≤ min(1/2, x^{-1/2} + 1/x). The tail is handled by |J₀(x)| ≤ x^{-1/2}.
+
+**Result: PASS.** Every value matches the submission:
+- B = 341282108596, with the main probe giving 341282108596 and every auxiliary maximum 0.
+- K = 56534751844.
+- H(0) = 1038517893408, over 83 radii.
+- All 6,983 classes of size ≥ 3 sum to 0.
+- H ≥ −27289327732 everywhere, shown on 13,569 intervals with a minimum certified slack of 19.2.
+- The exact margin at u is 3329059832501475297/3125000000000000.
+
+[`100a/controls_multi.py`](100a/controls_multi.py) checks that each of the following corrupted certificates is rejected:
+- the floor raised by 3000;
+- u lowered by 10⁻⁹;
+- one degree-3 weight changed by +1;
+- one move's correspondence permuted.
+
+The full output is in [`100a/results_log_mil2026.txt`](100a/results_log_mil2026.txt).
+
+## 1b: [Bal2026] `0.380855628331948071*`
+
+The same [`1b/replay_1b.py`](1b/replay_1b.py) was run on `heights_9633792_D1e18_u64.bin.gz` from [BalAlperen/erdos36-c1b-upper-bound @ `c01de37`](https://github.com/BalAlperen/erdos36-c1b-upper-bound/tree/c01de37eaa8158f64f3848367ac3edf7e42af2c5), with uncompressed SHA-256 `d8b6942b…9ada3f35`.
+
+**Result: PASS.** The maximum is T = 1834541952689647333175603105065071528065754, at k = +3,609,488, and the bound is 2T/(N D²) = 43679570302134460313704835834882655430137/114688000000000000000000000000000000000000. Both match the claim exactly. A mass-moving control changes the maximum. The full output is in [`1b/results_log_bal2026.txt`](1b/results_log_bal2026.txt).
 ## AI disclosure
 
 GitHub Copilot, an AI agent, wrote and ran the code under the direction of the repository owner, who reviewed it.

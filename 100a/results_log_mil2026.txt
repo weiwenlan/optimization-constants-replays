@@ -1,0 +1,38 @@
+$ python replay_c100_multi.py certificate.json 16384   # [Mil2026], certificate SHA-256 f89c9f59...c95f68a
+patch 0: n=24 den=1 triangles=22 admissible=3142396 terms=17177 moves=300 max=341282108596
+patch 1: n=9 den=32 triangles=0 admissible=512 terms=40 moves=0 max=0
+patch 2: n=9 den=32 triangles=0 admissible=512 terms=33 moves=0 max=0
+patch 3: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 4: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 5: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 6: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 7: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 8: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 9: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 10: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 11: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 12: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 13: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 14: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 15: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 16: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 17: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 18: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 19: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 20: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 21: n=3 den=1024 triangles=0 admissible=8 terms=4 moves=0 max=0
+patch 22: n=3 den=128 triangles=0 admissible=8 terms=4 moves=0 max=0
+B=341282108596 K=56534751844 H(0)=1038517893408 radii=83 higher classes=6983 (all 0)  (29s)
+H(t) >= -27289327732 on [0,16384] in 13569 intervals (min slack 19.2193); tail 2.72893e+10 <= 27289327732  (51s)
+density margin at u=138079361/250000000: 3329059832501475297/3125000000000000 (~1065.299146)  PASS
+wall 51.52 s, maxrss 574384 KB
+
+$ python controls_multi.py certificate.json 16384
+OK   rejected: floor raised by 3000  (AssertionError: H(1800.58447265625) below the floor)
+OK   rejected: u lowered by 1e-9  (AssertionError)
+OK   rejected: one degree-3 weight +1  (AssertionError: 1 congruence classes with nonzero total)
+OK   rejected: move correspondence permuted  (AssertionError: non-isometric move)
+all controls rejected
+
+Regression: replay_c100_multi.py on [RoeTriangle2026] (T=512) gives B=55408608 K=107284231 H(0)=-7284233, margin 26405356331509/10^12, PASS
+3.12.3 0.9.0 2.5.5
