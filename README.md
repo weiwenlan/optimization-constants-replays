@@ -101,6 +101,29 @@ Each certificate was replayed by both of the methods below. For each certificate
 **Result: PASS for both certificates, by both methods.** Every value in the table matches the claim exactly. The output is in [`1a/results_log.txt`](1a/results_log.txt).
 
 Also [Bal2026b] (`1.502664613353559*`, proposed in teorth/optimizationproblems#671; `heights_4194304.i64le.gz` at [BalAlperen/c1a-upper-bound @ `3be301e`](https://github.com/BalAlperen/c1a-upper-bound/tree/3be301efa761995bafaf48f16ece17a89e31b926), SHA-256 `2229e98a…bac64`): both methods give max c_m = 377362224315257687409370027911673 at lag 1,794,104, S = 45897933469928749082 and the bound 791385943447191289665935172775020855296 / 526655074202501425277981056443328960681, exactly as claimed — **PASS** ([`1a/results_log_bal2026b.txt`](1a/results_log_bal2026b.txt)).
+## IEANTN #369: BKLNW Table 15, row `b = log 1e10`
+
+[`ieantn369/bklnw_table15.c`](ieantn369/bklnw_table15.c) checks the Table 15 bounds against θ(x) on (e^b, 1.6·10¹¹], in both directions:
+- lower bound: x(1 − M_k/log^k x) ≤ θ(x);
+- upper bound: θ(x) ≤ x(1 + M_k/log^k x).
+
+It covers all 13 rows with e^b < 1.6·10¹¹, for k = 1,…,5.
+
+How it computes θ:
+- θ is accumulated over a segmented sieve, using Kahan-compensated double sums of `log p`.
+- A rigorous error bound is reported alongside: N·ulp(log) plus the Kahan error, which comes to 7.3·10⁻⁵ at 1.6·10¹¹.
+- [`ieantn369/test_theta.py`](ieantn369/test_theta.py) checks θ(10⁷) against an `fsum` sieve.
+
+The extremes are evaluated as follows:
+- **Lower side:** at x → p⁻ for every prime p, where θ = θ(p) − log p.
+- **Upper side:** at x = p, and at x → e^b⁺.
+
+**Result**, over 6,463,533,937 primes. The output is in [`ieantn369/results_1.6e11.txt`](ieantn369/results_1.6e11.txt).
+
+- **The only failure is the one in #369.** θ(11467849447⁻) = 11467662364.529177, and the lower-side quantity there is (x − θ)·log x / x → 3.778700056·10⁻⁴, which is above M₁ = 3.7787·10⁻⁴ by 5.6·10⁻¹². The error bound moves that quantity by at most about 10⁻¹⁴, so this is a genuine failure.
+- **Everything else holds.** Every other row, k and side holds on its range, with the smallest positive slack 6.3·10⁻¹⁰.
+- **The proposed fix works.** 3.7788·10⁻⁴ holds for the `log 1e10` row on (10¹⁰, 1.6·10¹¹], with slack about 10⁻⁸.
+- **The second miss lies outside its row's range.** Just below the prime 19035709163, the quantity is 2.67746·10⁻⁴, above 2.6773·10⁻⁴. That point is outside the `b = log 19035709163` row's range, as #369 says.
 ## AI disclosure
 
 GitHub Copilot, an AI agent, wrote and ran the code under the direction of the repository owner, who reviewed it.
