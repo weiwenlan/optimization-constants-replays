@@ -1,0 +1,20 @@
+### [VH2026c] via GMP Kronecker (replay_1d.py; f >= 0 so max|c| = max c)
+file sha256 ba82a66ebec304052d8bfbc653957f326fa765cd45d8e285bc95c3bb905051e6
+  GMP product of 218103744-bit integers (1s)
+S = 5101316922406401; min v = 0; max |c_m| = 9323237873351577058921940 at m = 3464135 (4s)
+direct c at m: 9323237873351577058921940
+bound = 2N max|c| / S^2 = 39104493905150013064544528629760 / 26023434342829914681000605772801
+decimal 1502664613363156909695111
+MATCHES the claimed max |c| and knot
+
+### [Lin2026] via FLINT fmpz_poly squaring (replay_1a_flint.py)
+file sha256 e48427f4deb5215ac04728214a0656dfd7b879c18942e096dd6ef760e24c8ec9
+S = 5743572248036459456; zeros = 753712; max c_m = 11818608087513202412813562564852 at m = 73535 (3s)
+direct c at m: 11818608087513202412813562564852
+bound = 2N max c / S^2 = 12102254681613519270721088066408448 / 8053862834085592906083711784163041
+decimal 1502664613357245790858062
+MATCHES the claimed maximum and lag
+
+### cross-check: FLINT on [VH2026c], GMP Kronecker on [Lin2026]
+MATCHES the claimed maximum and lag
+MATCHES the claimed max |c| and knot

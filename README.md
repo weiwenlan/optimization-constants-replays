@@ -84,6 +84,21 @@ This is a replay of [teorth/erdosproblems#708](https://github.com/teorth/erdospr
 | S(n) | 23 | 23 | 23 | 24 | 24 |
 
 All values are in [`erdos872/values_n1_80.txt`](erdos872/values_n1_80.txt).
+## 1a: Sidon autocorrelation, [VH2026c] `1.502664613363157*` and [Lin2026] `1.502664613357246*`
+
+The reduction is the same as for 1d. For f = a_i ≥ 0 on N equal cells of [−1/4, 1/4], the bound is max f∗f / (∫f)² = 2N·max_m c_m / S², where c_m = Σ a_i a_{m−i}.
+
+Each certificate was replayed by both of the methods below. For each certificate, the method listed first differs from every method its submitter used: [VH2026c] used an NTT and FLINT, and [Lin2026] used an NTT and GMP Kronecker.
+- **GMP Kronecker substitution**, with [`1d/replay_1d.py`](1d/replay_1d.py). Since f ≥ 0 here, max |c| = max c.
+- **FLINT `fmpz_poly` squaring**, with [`1a/replay_1a_flint.py`](1a/replay_1a_flint.py).
+
+| | [VH2026c] (`ba82a66e…5051e6`) | [Lin2026] (`e48427f4…c8ec9`) |
+|---|---|---|
+| S | 5101316922406401 | 5743572248036459456 |
+| max c_m, lag | 9323237873351577058921940 at 3,464,135 | 11818608087513202412813562564852 at 73,535 |
+| exact bound | 39104493905150013064544528629760 / 26023434342829914681000605772801 | 12102254681613519270721088066408448 / 8053862834085592906083711784163041 |
+
+**Result: PASS for both certificates, by both methods.** Every value in the table matches the claim exactly. The output is in [`1a/results_log.txt`](1a/results_log.txt).
 ## AI disclosure
 
 GitHub Copilot, an AI agent, wrote and ran the code under the direction of the repository owner, who reviewed it.
